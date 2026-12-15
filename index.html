@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0A5A5A">
+<title>Panel zapisów</title>
+<style>
+  @font-face { font-family: "Outfit"; font-weight: 700; font-display: swap; src: url(fonts/outfit-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Outfit"; font-weight: 700; font-display: swap; src: url(fonts/outfit-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Outfit"; font-weight: 800; font-display: swap; src: url(fonts/outfit-latin-800-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Outfit"; font-weight: 800; font-display: swap; src: url(fonts/outfit-latin-ext-800-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Roboto"; font-weight: 400; font-display: swap; src: url(fonts/roboto-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Roboto"; font-weight: 400; font-display: swap; src: url(fonts/roboto-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Roboto"; font-weight: 500; font-display: swap; src: url(fonts/roboto-latin-500-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Roboto"; font-weight: 500; font-display: swap; src: url(fonts/roboto-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Roboto"; font-weight: 700; font-display: swap; src: url(fonts/roboto-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Roboto"; font-weight: 700; font-display: swap; src: url(fonts/roboto-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+  :root {
+    --morski: #0A5A5A;
+    --morski-ciemny: #073B3B;
+    --morski-mgla: #E2EEED;   /* puste okna, tła pomocnicze */
+    --snieg: #F3F7F6;
+    --czerwien: #E42313;
+    --czerwien-tekst: #B5180B;
+    --zloto: #F2B53A;
+    --zloto-mgla: #FCEBC4;
+    --tusz: #102525;
+    --szary: #56696A;
+    --linia: #D5E2E1;
+    --display: "Outfit", "Roboto", system-ui, sans-serif;
+    --tekst: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--snieg); color: var(--tusz); font: 400 16px/1.45 var(--tekst); }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 3px solid var(--zloto); outline-offset: 2px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--linia); background: #fff;
+    border-radius: 10px; padding: 8px 16px; min-height: 42px; font-weight: 500; white-space: nowrap; }
+  .btn:hover { border-color: var(--morski); }
+  .btn-glowny { background: var(--morski); border-color: var(--morski); color: #fff; font-weight: 700; }
+  .btn-glowny:hover { background: var(--morski-ciemny); border-color: var(--morski-ciemny); }
+  .btn-maly { min-height: 36px; padding: 5px 12px; font-size: 15px; }
+  .btn-cichy { border-color: transparent; background: transparent; color: var(--morski); }
+  .btn-cichy:hover { background: var(--morski-mgla); border-color: transparent; }
+  .btn-usun { border-color: transparent; background: transparent; color: var(--czerwien-tekst); }
+  .btn-usun:hover { background: #FBE7E5; border-color: transparent; }
+  .btn-usun.potwierdz { background: var(--czerwien); color: #fff; }
+  .btn:disabled { opacity: .55; cursor: default; }
+
+  input[type=text], input[type=password], input[type=tel], input[type=search], textarea {
+    width: 100%; border: 1px solid var(--linia); border-radius: 10px; padding: 10px 12px; min-height: 46px; background: #fff; font-size: 16px; }
+  input:focus, textarea:focus { outline: none; border-color: var(--morski); box-shadow: 0 0 0 3px rgba(10, 90, 90, .18); }
+  textarea { min-height: 58px; resize: vertical; }
+  .komunikat { margin: 10px 0 0; padding: 10px 14px; border-radius: 10px; font-size: 15px; }
+  .komunikat.blad { background: #FBE7E5; color: #7E1208; }
+
+  /* ---------- logowanie ---------- */
+  .logowanie-tlo { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; }
+  .logowanie { width: min(400px, 100%); background: #fff; border-radius: 18px; padding: 32px 28px 28px; box-shadow: 0 1px 0 var(--linia), 0 18px 50px rgba(7, 59, 59, .10); }
+  .logowanie-logo { display: block; width: 190px; height: auto; margin: 0 0 26px; }
+  .logowanie h1 { margin: 0 0 6px; font: 800 28px/1.1 var(--display); color: var(--morski-ciemny); }
+  .logowanie p { margin: 0 0 20px; color: var(--szary); }
+  .pole { display: grid; gap: 5px; margin: 0 0 14px; font-weight: 500; font-size: 15px; }
+  .pole small { font-weight: 400; color: var(--szary); font-size: 14px; }
+
+  /* ---------- nagłówek (grafika przychodzi z serwera po zalogowaniu) ---------- */
+  .naglowek { position: relative; height: clamp(180px, 23vw, 400px); background: var(--morski) center bottom / cover no-repeat; color: #fff; }
+  .zalogowany .naglowek { background-image: radial-gradient(ellipse 68% 115% at 0 0, rgba(10, 90, 90, .97) 0%, rgba(10, 90, 90, .9) 42%, rgba(10, 90, 90, 0) 100%), var(--obraz-naglowka, none);
+    background-size: auto, cover; background-position: 0 0, center bottom; }
+  .flaga { position: absolute; top: 0; left: clamp(14px, 4vw, 56px); width: clamp(40px, 5.4vw, 74px); aspect-ratio: 121 / 325;
+    background: center top / 100% 100% no-repeat; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .25)); }
+  .zalogowany .flaga { background-image: var(--obraz-flagi, none); }
+  .naglowek-tresc { position: absolute; top: clamp(14px, 2.6vw, 34px); left: calc(clamp(14px, 4vw, 56px) + clamp(40px, 5.4vw, 74px) + clamp(14px, 2vw, 28px)); right: 110px; }
+  .naglowek h1 { margin: 0; font: 800 clamp(22px, 3.3vw, 46px)/1.02 var(--display); letter-spacing: -.01em; text-shadow: 0 2px 12px rgba(0, 0, 0, .25); max-width: 22ch; }
+  .naglowek p { margin: 8px 0 0; font-size: clamp(13px, 1.25vw, 17px); color: #DDEEEC; text-shadow: 0 1px 6px rgba(0, 0, 0, .3); }
+  .wyloguj { position: absolute; top: 14px; right: 16px; border: 1px solid rgba(255, 255, 255, .35); background: rgba(7, 59, 59, .35); color: #fff;
+    border-radius: 999px; padding: 6px 14px; font-size: 14px; backdrop-filter: blur(4px); }
+  .wyloguj:hover { background: rgba(7, 59, 59, .6); }
+  .kto-panelu { position: absolute; top: 58px; right: 16px; max-width: 30vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: #DDEEEC; text-shadow: 0 1px 6px rgba(0, 0, 0, .35); }
+  .historia { list-style: none; margin: 12px 0 0; padding: 0; }
+  .h-wpis { display: grid; grid-template-columns: 96px 1fr; gap: 2px 12px; padding: 10px 0; border-top: 1px solid #E8EFEE; font-size: 15px; }
+  .h-czas { color: var(--szary); font-size: 14px; padding-top: 1px; }
+  .h-co { font-weight: 700; color: var(--morski); }
+  .h-usunieto .h-co { color: var(--czerwien-tekst); }
+  .h-przywrocono .h-co { color: #7A5200; }
+  .h-szczegoly { display: block; color: var(--tusz); }
+  .h-kto { display: block; font-size: 13px; color: var(--szary); margin-top: 2px; }
+  .h-przywroc { margin-top: 6px; }
+  .h-nieudane { margin: 0; padding: 10px 14px; border-radius: 10px; background: var(--morski-mgla); font-size: 15px; }
+  .h-nieudane.uwaga { background: #FFF3D6; color: #5E4200; }
+  .h-szukaj { width: 100%; min-height: 44px; margin-top: 12px; padding: 8px 12px; border: 1px solid var(--linia); border-radius: 10px; font: inherit; }
+  .h-stan { color: var(--szary); margin: 14px 0 0; }
+  @media (max-width: 600px) { .kto-panelu { max-width: 78px; } .kto-etykieta { display: none; } .h-wpis { grid-template-columns: 1fr; } }
+
+  /* ---------- pasek dni (przyklejony) ---------- */
+  .pasek { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--linia); }
+  .pasek-w { max-width: 1180px; margin: 0 auto; padding: 10px 20px; display: flex; gap: 16px; align-items: center; }
+  .dni { display: flex; gap: 6px; overflow-x: auto; flex: 1; scrollbar-width: thin; padding: 2px; }
+  .dzien { flex: 0 0 auto; display: grid; gap: 1px; text-align: left; border: 1px solid var(--linia); background: #fff; border-radius: 12px; padding: 7px 12px 8px; min-width: 104px; }
+  .dzien:hover { border-color: var(--morski); }
+  .dzien-nazwa { font-size: 14px; color: var(--szary); }
+  .dzien-nazwa b { font: 700 19px/1.1 var(--display); color: var(--tusz); margin-left: 3px; }
+  .dzien-zajetosc { display: block; height: 4px; margin: 5px 0 2px; background: var(--morski-mgla); border-radius: 4px; overflow: hidden; }
+  .dzien-zajetosc i { display: block; height: 100%; background: var(--morski); border-radius: 4px; }
+  .dzien-liczba { font-size: 12.5px; color: var(--szary); }
+  .dzien.wybrany { background: var(--morski); border-color: var(--morski); }
+  .dzien.wybrany .dzien-nazwa, .dzien.wybrany .dzien-liczba { color: #CFE5E3; }
+  .dzien.wybrany .dzien-nazwa b { color: #fff; }
+  .dzien.wybrany .dzien-zajetosc { background: rgba(255, 255, 255, .22); }
+  .dzien.wybrany .dzien-zajetosc i { background: var(--zloto); }
+  .pasek-akcje { display: flex; gap: 8px; align-items: center; flex: 0 1 430px; }
+  .pasek-akcje input { min-height: 42px; }
+
+  /* ---------- dzień ---------- */
+  .tresc { max-width: 1180px; margin: 0 auto; padding: 26px 20px 60px; }
+  .dzien-glowa { display: flex; gap: 16px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; margin: 0 0 16px; }
+  .dzien-glowa h2 { margin: 0; font: 800 clamp(26px, 3vw, 34px)/1.1 var(--display); color: var(--morski-ciemny); }
+  .statystyki { margin: 6px 0 0; display: flex; gap: 6px 20px; flex-wrap: wrap; color: var(--szary); }
+  .statystyki b { color: var(--tusz); font-weight: 700; }
+  .dzien-akcje { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  /* ---------- rozkład: jeden arkusz, godziny w lewej kolumnie ---------- */
+  .rozklad { background: #fff; border: 1px solid var(--linia); border-radius: 16px; overflow: hidden; }
+  .slot { display: grid; grid-template-columns: 128px 1fr; border-top: 1px solid var(--linia); }
+  .slot:first-child { border-top: 0; }
+  .slot-czas { padding: 18px 0 18px 22px; border-left: 5px solid transparent; }
+  .slot.pelny .slot-czas { border-left-color: var(--czerwien); }
+  .slot-od { display: block; font: 800 32px/1 var(--display); color: var(--morski-ciemny); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+  .slot-do { display: block; margin-top: 4px; font-size: 14px; color: var(--szary); }
+  .slot-tresc { padding: 14px 20px 14px 4px; min-width: 0; }
+  .slot-glowa { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; min-height: 44px; }
+  .okna { display: flex; gap: 4px; }
+  .okna i { width: 13px; height: 19px; border-radius: 4px 4px 3px 3px; background: var(--morski-mgla); box-shadow: inset 0 0 0 1px #C7DBDA; }
+  .okna i.zajete { background: var(--morski); box-shadow: none; }
+  .okna i.obecny { background: var(--zloto); box-shadow: 0 0 7px rgba(242, 181, 58, .8); }
+  .slot-licznik { margin: 0; flex: 1; min-width: 170px; color: var(--szary); font-size: 15px; }
+  .slot-licznik b { color: var(--tusz); }
+  .slot.pelny .slot-licznik b, .slot-licznik .pelny-napis { color: var(--czerwien-tekst); font-weight: 700; }
+  .pusto { margin: 6px 0 4px; color: var(--szary); font-size: 15px; }
+
+  table.wpisy { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 15.5px; table-layout: fixed; }
+  .wpisy td { border-top: 1px solid #E8EFEE; padding: 9px 6px; vertical-align: middle; }
+  .kol-obecny { width: 52px; }
+  .kol-tel { width: 150px; }
+  .kol-ile { width: 96px; white-space: nowrap; font-weight: 700; }
+  .kol-akcje { width: 96px; text-align: right; }
+  .kol-osoba b { display: inline; font-weight: 700; overflow-wrap: anywhere; }
+  .kol-osoba .opis, .kol-tel { color: var(--szary); font-size: 14px; }
+  .kol-osoba .opis { display: block; }
+  .kol-osoba .termin-wyniku { display: block; font-size: 13px; font-weight: 700; color: var(--morski); }
+  .wpisy a { color: var(--morski); text-underline-offset: 2px; }
+  .ze-strony { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: var(--zloto-mgla); color: #6B4A00; font-size: 12px; font-weight: 500; vertical-align: 2px; }
+  @media print { .ze-strony { display: none; } }
+  .tel-waski { display: none; font-size: 14px; }
+  .wpisy tr.obecny .kol-osoba b { color: var(--morski); }
+  .ptaszek { width: 38px; height: 38px; border-radius: 50%; border: 2px solid #C7DBDA; background: #fff; font-size: 17px; font-weight: 700; color: transparent; padding: 0; }
+  .ptaszek:hover { border-color: var(--morski); color: #C7DBDA; }
+  .ptaszek.tak { background: var(--zloto); border-color: var(--zloto); color: var(--morski-ciemny); }
+  .wpisy tr.swiezy td { animation: swiezy 2.2s ease-out; }
+  @keyframes swiezy { from { background: var(--zloto-mgla); } to { background: transparent; } }
+
+  .wyniki-naglowek { margin: 0 0 14px; font: 800 26px/1.1 var(--display); color: var(--morski-ciemny); }
+  .wyniki { padding: 4px 20px 10px; }
+
+  /* ---------- okno zapisu ---------- */
+  dialog { border: 0; border-radius: 18px; padding: 0; width: min(620px, calc(100vw - 20px)); max-height: calc(100vh - 20px); box-shadow: 0 24px 70px rgba(7, 40, 40, .35); }
+  dialog::backdrop { background: rgba(7, 40, 40, .5); }
+  .okno-glowa { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 22px; background: var(--morski); color: #fff; }
+  .okno-glowa h2 { margin: 0; font: 800 23px/1.1 var(--display); }
+  .zamknij { border: 0; background: transparent; color: #fff; font-size: 26px; line-height: 1; width: 40px; height: 40px; border-radius: 50%; }
+  .zamknij:hover { background: rgba(255, 255, 255, .15); }
+  .okno { padding: 18px 22px 20px; }
+  .okno-glowa { position: sticky; top: 0; z-index: 1; }
+  fieldset.pole { border: 0; padding: 0; min-width: 0; }
+  fieldset.pole legend { padding: 0; margin-bottom: 6px; }
+  .siatka { display: grid; grid-template-columns: repeat(var(--dni, 5), minmax(0, 1fr)); gap: 5px; }
+  .siatka-dzien { font-size: 13px; color: var(--szary); text-align: center; padding-bottom: 2px; }
+  .siatka-dzien b { display: block; font: 700 15px/1.1 var(--display); color: var(--tusz); }
+  .komorka { display: grid; gap: 1px; border: 1px solid var(--linia); background: #fff; border-radius: 9px; padding: 6px 2px; text-align: center; min-height: 50px; }
+  .komorka b { font: 700 16px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+  .komorka span { font-size: 12px; color: var(--szary); }
+  .komorka em { font-style: normal; }
+  .komorka:hover { border-color: var(--morski); }
+  .komorka.pelna { background: #FBF1F0; }
+  .komorka.pelna span { color: var(--czerwien-tekst); }
+  .komorka.wybrana { background: var(--morski); border-color: var(--morski); color: #fff; }
+  .komorka.wybrana span { color: #D3E8E6; }
+  .para { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+  .licznik { display: flex; align-items: center; gap: 8px; }
+  .licznik button { width: 46px; height: 46px; border-radius: 12px; border: 1px solid var(--linia); background: #fff; font-size: 24px; font-weight: 700; color: var(--morski); }
+  .licznik button:hover { border-color: var(--morski); }
+  .licznik output { min-width: 40px; text-align: center; font: 800 28px/1 var(--display); color: var(--morski-ciemny); }
+  .licznik span { color: var(--szary); font-size: 15px; }
+  .ostrzezenie { background: #FFF3D6; color: #5E4200; border-radius: 10px; padding: 10px 14px; margin: 4px 0 0; font-size: 15px; }
+  .okno-stopka { position: sticky; bottom: 0; z-index: 1; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+    margin: 12px -22px -20px; padding: 12px 22px 16px; background: #fff; border-top: 1px solid var(--linia); }
+  .okno-stopka .odstep { flex: 1; }
+
+  /* ---------- powiadomienie ---------- */
+  .toast { position: fixed; left: 50%; bottom: 22px; z-index: 20; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+    background: var(--morski-ciemny); color: #fff; padding: 12px 18px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+    transition: opacity .2s, transform .2s; max-width: calc(100vw - 32px); }
+  .toast.widoczny { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 820px) {
+    .pasek-w { flex-wrap: wrap; padding: 10px 14px; gap: 10px; }
+    .dni { flex-basis: 100%; }
+    .pasek-akcje { flex: 1 1 100%; }
+    .tresc { padding: 20px 14px 60px; }
+    .kol-tel { display: none; }
+    .tel-waski { display: block; }
+  }
+  @media (max-width: 600px) {
+    .zalogowany .naglowek { background-image: linear-gradient(180deg, rgba(10, 90, 90, .96) 0%, rgba(10, 90, 90, .82) 42%, rgba(10, 90, 90, 0) 78%), var(--obraz-naglowka, none); }
+    .naglowek h1 { font-size: 22px; max-width: 16ch; }
+    .naglowek-tresc { right: 96px; }
+    .naglowek p { display: none; }
+    .slot { grid-template-columns: 1fr; position: relative; }
+    .slot-glowa .btn { position: absolute; top: 12px; right: 14px; }
+    .dzien-glowa { gap: 10px; }
+    .dzien-akcje .btn { min-height: 36px; padding: 5px 12px; font-size: 15px; }
+    #drukuj { display: none; }
+    .slot-czas { padding: 14px 16px 0 14px; display: flex; align-items: baseline; gap: 8px; }
+    .slot-od { font-size: 26px; }
+    .slot-do { margin: 0; }
+    .slot-tresc { padding: 8px 14px 12px; }
+    .slot-glowa { gap: 10px; }
+    .okna i { width: 11px; height: 16px; }
+    .kol-obecny { width: 46px; }
+    .kol-ile { width: 72px; font-size: 14px; }
+    .para { grid-template-columns: 1fr; }
+    .komorka b { font-size: 14px; }
+    .komorka span { font-size: 11px; }
+    .komorka em { display: none; }
+    .kol-akcje { width: 64px; }
+    .kol-akcje .btn { padding: 5px 6px; }
+    .okno, .okno-glowa { padding-left: 16px; padding-right: 16px; }
+    .okno-stopka { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }
+    .wyniki { padding: 4px 12px 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wpisy tr.swiezy td { animation: none; }
+    .toast { transition: none; }
+  }
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    body { background: #fff; font-size: 11pt; }
+    .naglowek, .pasek, .dzien-akcje, .okna, .slot-glowa .btn, .kol-akcje, .toast, #blad-panelu, #okno-historii { display: none !important; }
+    .tresc { padding: 0; max-width: none; }
+    .dzien-glowa { margin-bottom: 8px; }
+    .dzien-glowa h2::before { content: "Lista zapisanych: "; }
+    .dzien-glowa h2 { font-size: 18pt; }
+    .rozklad { border: 1px solid #888; border-radius: 0; }
+    .slot { grid-template-columns: 26mm 1fr; break-inside: avoid; border-top-color: #888; }
+    .slot-czas { padding: 8px 0 8px 8px; border-left: 0; }
+    .slot-od { font-size: 18pt; }
+    .slot-tresc { padding: 6px 8px 6px 0; }
+    .slot-glowa { min-height: 0; }
+    .wpisy td { padding: 4px; border-top-color: #bbb; }
+    .kol-obecny { width: 9mm; }
+    .kol-tel { display: table-cell !important; width: 34mm; color: #000; }
+    .tel-waski { display: none !important; }
+    .ptaszek { width: 16px; height: 16px; border: 1.5px solid #333; border-radius: 3px; background: #fff !important; color: transparent !important; font-size: 11px; }
+    .ptaszek.tak { color: #000 !important; border-color: #333 !important; }
+    .wpisy a { color: #000; text-decoration: none; }
+    .wpisy tr.obecny .kol-osoba b { color: #000; }
+  }
+</style>
+</head>
+<body>
+
+<div class="logowanie-tlo" id="ekran-logowania">
+  <section class="logowanie">
+    <h1>Panel zapisów</h1>
+    <p>Strona wewnętrzna. Wpisz swoje imię i hasło, żeby przejść dalej.</p>
+    <form id="form-logowania" autocomplete="off">
+      <label class="pole">Kto obsługuje panel?
+        <input type="text" id="kto" maxlength="40" autocomplete="given-name" placeholder="Twoje imię" required>
+      </label>
+      <label class="pole">Hasło
+        <input type="password" id="haslo" autocomplete="current-password" required>
+      </label>
+      <button class="btn btn-glowny" type="submit" id="zaloguj" style="width:100%">Wejdź</button>
+      <p class="komunikat blad" id="blad-logowania" hidden></p>
+    </form>
+  </section>
+</div>
+
+<div id="ekran-panelu" hidden>
+  <header class="naglowek">
+    <div class="flaga" id="flaga" role="img" aria-label=""></div>
+    <div class="naglowek-tresc">
+      <h1 id="naglowek-tytul">Panel zapisów</h1>
+      <p id="naglowek-opis"></p>
+    </div>
+    <button class="wyloguj" id="wyloguj" type="button">Wyloguj</button>
+    <span class="kto-panelu" id="kto-panelu"></span>
+  </header>
+
+  <nav class="pasek" aria-label="Dni i wyszukiwanie">
+    <div class="pasek-w">
+      <div class="dni" id="dni"></div>
+      <div class="pasek-akcje">
+        <input type="search" id="szukaj" placeholder="Szukaj: nazwisko, numer, telefon" aria-label="Szukaj zapisu">
+        <button class="btn btn-glowny" id="nowy" type="button">+ Nowy zapis</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="tresc">
+    <div class="dzien-glowa" id="dzien-glowa">
+      <div>
+        <h2 id="dzien-tytul"></h2>
+        <p class="statystyki" id="statystyki"></p>
+      </div>
+      <div class="dzien-akcje">
+        <button class="btn btn-cichy" id="odswiez" type="button">Odśwież</button>
+        <button class="btn" id="drukuj" type="button">Drukuj listę dnia</button>
+        <button class="btn" id="eksport" type="button">Pobierz do Excela</button>
+        <button class="btn" id="historia" type="button">Historia zmian</button>
+      </div>
+    </div>
+    <p class="komunikat blad" id="blad-panelu" hidden></p>
+    <div id="rozklad"></div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<dialog id="okno-zapisu" aria-labelledby="tytul-zapisu">
+  <div class="okno-glowa">
+    <h2 id="tytul-zapisu">Nowy zapis</h2>
+    <button class="zamknij" type="button" id="z-zamknij" aria-label="Zamknij bez zapisywania">×</button>
+  </div>
+  <form class="okno" id="form-zapisu" autocomplete="off">
+    <fieldset class="pole">
+      <legend>Termin</legend>
+      <div class="siatka" id="z-termin" role="radiogroup" aria-label="Dzień i godzina"></div>
+    </fieldset>
+    <label class="pole">Imię i nazwisko
+      <input type="text" id="z-imie" maxlength="120" required>
+    </label>
+    <div class="para">
+      <label class="pole">Numer służbowy
+        <input type="text" id="z-nr" maxlength="30" autocapitalize="characters" spellcheck="false">
+      </label>
+      <label class="pole">Telefon
+        <input type="tel" id="z-telefon" maxlength="30" inputmode="tel">
+      </label>
+    </div>
+    <div class="pole">Liczba osób
+      <div class="licznik">
+        <button type="button" id="z-minus" aria-label="Mniej osób">−</button>
+        <output id="z-osoby" aria-live="polite">1</output>
+        <button type="button" id="z-plus" aria-label="Więcej osób">+</button>
+        <span>razem z pracownikiem</span>
+      </div>
+    </div>
+    <label class="pole"><span>Uwagi <small>(opcjonalnie)</small></span>
+      <textarea id="z-uwagi" maxlength="300"></textarea>
+    </label>
+    <p class="ostrzezenie" id="z-ostrzezenie" hidden></p>
+    <p class="komunikat blad" id="z-blad" hidden></p>
+    <div class="okno-stopka">
+      <button class="btn btn-usun" type="button" id="z-usun" hidden>Usuń zapis</button>
+      <span class="odstep"></span>
+      <button class="btn" type="button" id="z-anuluj">Anuluj</button>
+      <button class="btn btn-glowny" type="submit" id="z-zapisz">Zapisz</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="okno-historii" aria-labelledby="tytul-historii">
+  <div class="okno-glowa">
+    <h2 id="tytul-historii">Historia zmian</h2>
+    <button class="zamknij" type="button" id="h-zamknij" aria-label="Zamknij historię">×</button>
+  </div>
+  <div class="okno">
+    <p class="h-nieudane" id="h-nieudane"></p>
+    <input type="search" class="h-szukaj" id="h-szukaj" placeholder="Szukaj: nazwisko, kto zmieniał, dzień" aria-label="Szukaj w historii">
+    <p class="komunikat blad" id="h-blad" hidden></p>
+    <p class="h-stan" id="h-stan" hidden></p>
+    <ol class="historia" id="h-lista"></ol>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+  // Funkcja serwera (Supabase). Sprawdza hasło przy każdym zapytaniu.
+  var API = 'https://hoyuriqjrwqkberelpuz.supabase.co/functions/v1/zapisy';
+  var KLUCZ = 'zp_panel_haslo';
+  var KLUCZ_KTO = 'zp_panel_kto';
+  var DNI_KROTKO = ['niedz.', 'pon.', 'wt.', 'śr.', 'czw.', 'pt.', 'sob.'];
+  var DNI_PELNE = ['Niedziela', 'Poniedziałek', 'Wtorek', 'Środa', 'Czwartek', 'Piątek', 'Sobota'];
+  var MIESIACE = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+
+  var $ = function (id) { return document.getElementById(id); };
+  function nowyStan() { return { haslo: '', kto: '', konf: null, wpisy: [], dzien: null, edytowany: null, termin: null, osoby: 1, licznik: null, swiezy: null }; }
+  var stan = nowyStan();
+
+  function el(tag, attrs, dzieci) {
+    var e = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === 'text') e.textContent = attrs[k];
+      else if (k === 'class') e.className = attrs[k];
+      else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), attrs[k]);
+      else e.setAttribute(k, attrs[k]);
+    });
+    (dzieci || []).forEach(function (d) { if (d != null) e.appendChild(typeof d === 'string' ? document.createTextNode(d) : d); });
+    return e;
+  }
+  function pokaz(elem, tekst) { elem.textContent = tekst || ''; elem.hidden = !tekst; }
+  function odmiana(n, jeden, kilka, wiele) {
+    if (n === 1) return jeden;
+    if ([2, 3, 4].indexOf(n % 10) >= 0 && [12, 13, 14].indexOf(n % 100) < 0) return kilka;
+    return wiele;
+  }
+  function osob(n) { return n + ' ' + odmiana(n, 'osoba', 'osoby', 'osób'); }
+  function data(iso) { var p = iso.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); }
+  function skrotDnia(iso) { return DNI_KROTKO[data(iso).getUTCDay()].replace('.', ''); }
+  function etykietaDnia(iso) { var p = iso.split('-'); return skrotDnia(iso) + ' ' + p[2] + '.' + p[1]; }
+  function pelnaData(iso) { var d = data(iso); return DNI_PELNE[d.getUTCDay()] + ', ' + d.getUTCDate() + ' ' + MIESIACE[d.getUTCMonth()]; }
+  function godz(s) { return s.replace(/^0/, ''); }
+  function koniec(od) { var g = stan.konf.godziny.filter(function (x) { return x[0] === od; })[0]; return g ? godz(g[1]) : ''; }
+  function zakres(od) { return godz(od) + '–' + koniec(od); }
+
+  // ------------------------------------------------------------------ serwer
+  function api(dane) {
+    dane.haslo = stan.haslo;
+    dane.kto = stan.kto;
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dane), cache: 'no-store' })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          if (!r.ok) { var e = new Error(j.error || 'blad'); e.kod = j.error; e.dane = j; throw e; }
+          return j;
+        });
+      }, function () { var e = new Error('siec'); e.kod = 'siec'; throw e; });
+  }
+  function opisBledu(e) {
+    if (e.kod === 'siec') return 'Brak połączenia z internetem. Spróbuj za chwilę.';
+    if (e.kod === 'haslo') return 'To hasło nie pasuje. Sprawdź je i spróbuj jeszcze raz.';
+    if (e.kod === 'dane') return 'Sprawdź dane w formularzu: imię i nazwisko musi mieć co najmniej 3 litery.';
+    if (e.kod === 'brak') return 'Tego zapisu już nie ma, ktoś go usunął. Lista jest odświeżona.';
+    return 'Serwer nie przyjął zmiany. Spróbuj jeszcze raz za chwilę.';
+  }
+
+  var toastCzas = null;
+  function toast(tekst) {
+    var t = $('toast');
+    t.textContent = tekst; t.classList.add('widoczny');
+    clearTimeout(toastCzas);
+    toastCzas = setTimeout(function () { t.classList.remove('widoczny'); }, 3500);
+  }
+
+  // ------------------------------------------------------------------ logowanie
+  function zaloguj(haslo, kto) {
+    stan.haslo = haslo;
+    stan.kto = kto;
+    return api({ akcja: 'lista' }).then(function (j) {
+      try { sessionStorage.setItem(KLUCZ, haslo); sessionStorage.setItem(KLUCZ_KTO, kto); } catch (e) {}
+      $('kto-panelu').textContent = ''; $('kto-panelu').appendChild(el('span', { class: 'kto-etykieta', text: 'Obsługuje: ' })); $('kto-panelu').appendChild(document.createTextNode(kto));
+      document.body.classList.add('zalogowany');
+      $('ekran-logowania').hidden = true;
+      $('ekran-panelu').hidden = false;
+      przyjmij(j);
+      wczytajTresc();
+      clearInterval(stan.licznik);
+      stan.licznik = setInterval(function () {
+        if (!document.hidden && !$('okno-zapisu').open) wczytaj(true);
+      }, 30000);
+    });
+  }
+  // Tytuł, opis i grafiki nagłówka przychodzą z serwera dopiero po zalogowaniu.
+  function wczytajTresc() {
+    api({ akcja: 'tresc' }).then(function (d) {
+      var t = d.tresc || {}, r = document.documentElement.style;
+      if (t.tytul) { $('naglowek-tytul').textContent = t.tytul; document.title = t.tytul; }
+      $('naglowek-opis').textContent = t.podtytul || '';
+      $('flaga').setAttribute('aria-label', t.alt_flagi || '');
+      if (d.naglowek) r.setProperty('--obraz-naglowka', 'url("' + d.naglowek + '")');
+      if (d.flaga) r.setProperty('--obraz-flagi', 'url("' + d.flaga + '")');
+    }).catch(function () {});
+  }
+  function zapomnijTresc() {
+    var r = document.documentElement.style;
+    r.removeProperty('--obraz-naglowka'); r.removeProperty('--obraz-flagi');
+    $('naglowek-tytul').textContent = 'Panel zapisów'; $('naglowek-opis').textContent = '';
+    $('flaga').setAttribute('aria-label', ''); document.title = 'Panel zapisów';
+  }
+  function wyloguj() {
+    try { sessionStorage.removeItem(KLUCZ); sessionStorage.removeItem(KLUCZ_KTO); } catch (e) {}
+    zapomnijTresc();
+    if ($('okno-historii').open) $('okno-historii').close();
+    clearInterval(stan.licznik);
+    stan = nowyStan();
+    document.body.classList.remove('zalogowany');
+    $('ekran-panelu').hidden = true; $('ekran-logowania').hidden = false;
+    $('haslo').value = ''; ($('kto').value.trim() ? $('haslo') : $('kto')).focus();
+  }
+  $('form-logowania').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var btn = $('zaloguj');
+    var kto = $('kto').value.replace(/\s+/g, ' ').trim();
+    if (kto.length < 2) { pokaz($('blad-logowania'), 'Wpisz swoje imię. Dzięki temu w historii zmian widać, kto co zmienił.'); $('kto').focus(); return; }
+    btn.disabled = true; btn.textContent = 'Sprawdzam…';
+    pokaz($('blad-logowania'), '');
+    zaloguj($('haslo').value.trim(), kto).catch(function (e) {
+      pokaz($('blad-logowania'), opisBledu(e));
+      $('haslo').select();
+    }).then(function () { btn.disabled = false; btn.textContent = 'Wejdź'; });
+  });
+  $('wyloguj').addEventListener('click', wyloguj);
+
+  // ------------------------------------------------------------------ dane
+  function przyjmij(j) {
+    stan.konf = j.konfiguracja;
+    stan.wpisy = j.wpisy || [];
+    if (!stan.dzien || stan.konf.dni.indexOf(stan.dzien) < 0) {
+      var dzis = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Warsaw' });
+      stan.dzien = stan.konf.dni.indexOf(dzis) >= 0 ? dzis : stan.konf.dni[0];
+    }
+    rysuj();
+  }
+  function wczytaj(cicho) {
+    return api({ akcja: 'lista' }).then(function (j) { pokaz($('blad-panelu'), ''); przyjmij(j); return true; }, function (e) {
+      if (e.kod === 'haslo') { wyloguj(); return false; }
+      if (!cicho) pokaz($('blad-panelu'), opisBledu(e));
+      return false;
+    });
+  }
+  $('odswiez').addEventListener('click', function () { wczytaj(false).then(function (ok) { if (ok) toast('Lista odświeżona'); }); });
+
+  function wTerminie(dzien, od) { return stan.wpisy.filter(function (w) { return w.dzien === dzien && w.godzina === od; }); }
+  function suma(lista) { return lista.reduce(function (s, w) { return s + w.osoby; }, 0); }
+  function pracownikow(n) { return odmiana(n, 'pracownik', 'pracowników', 'pracowników'); }
+
+  // ------------------------------------------------------------------ widok
+  function rysuj() {
+    var k = stan.konf;
+    var nav = $('dni'); nav.textContent = '';
+    var miejscDzien = k.limit * k.godziny.length;
+    k.dni.forEach(function (d) {
+      var wd = stan.wpisy.filter(function (w) { return w.dzien === d; });
+      var p = d.split('-');
+      nav.appendChild(el('button', {
+        type: 'button', class: 'dzien' + (d === stan.dzien ? ' wybrany' : ''), 'aria-pressed': String(d === stan.dzien),
+        onclick: function () { stan.dzien = d; $('szukaj').value = ''; rysuj(); }
+      }, [
+        el('span', { class: 'dzien-nazwa' }, [skrotDnia(d), el('b', { text: p[2] + '.' + p[1] })]),
+        el('span', { class: 'dzien-zajetosc', 'aria-hidden': 'true' }, [el('i', { style: 'width:' + Math.min(100, wd.length / miejscDzien * 100) + '%' })]),
+        el('span', { class: 'dzien-liczba', text: wd.length + ' z ' + miejscDzien + ' miejsc' })
+      ]));
+    });
+
+    var fraza = $('szukaj').value.trim().toLowerCase();
+    var rozklad = $('rozklad'); rozklad.textContent = '';
+    $('dzien-glowa').hidden = !!fraza;
+    if (fraza) { rysujWyniki(fraza); return; }
+
+    var dzienWpisy = stan.wpisy.filter(function (w) { return w.dzien === stan.dzien; });
+    var obecni = dzienWpisy.filter(function (w) { return w.obecny; }).length;
+    var razem = suma(dzienWpisy);
+    $('dzien-tytul').textContent = pelnaData(stan.dzien);
+    var st = $('statystyki'); st.textContent = '';
+    st.appendChild(el('span', {}, [el('b', { text: String(dzienWpisy.length) }), ' ' + pracownikow(dzienWpisy.length) + ' zapisanych']));
+    st.appendChild(el('span', {}, [el('b', { text: String(razem) }), ' ' + odmiana(razem, 'osoba', 'osoby', 'osób') + ' razem']));
+    st.appendChild(el('span', {}, ['przyszło ', el('b', { text: String(obecni) }), ' z ' + dzienWpisy.length]));
+
+    var arkusz = el('div', { class: 'rozklad' });
+    k.godziny.forEach(function (g) {
+      var lista = wTerminie(stan.dzien, g[0]);
+      var pelny = lista.length >= k.limit;
+      var wolne = Math.max(0, k.limit - lista.length);
+      var ileObecnych = lista.filter(function (w) { return w.obecny; }).length;
+      var okna = el('div', { class: 'okna', 'aria-hidden': 'true', title: lista.length + ' z ' + k.limit + ' miejsc zajętych' });
+      for (var i = 0; i < k.limit; i++) {
+        okna.appendChild(el('i', { class: i < ileObecnych ? 'zajete obecny' : (i < lista.length ? 'zajete' : '') }));
+      }
+      var licznik = el('p', { class: 'slot-licznik' }, [
+        el('b', { text: lista.length + ' z ' + k.limit }), ' ' + pracownikow(k.limit) + ', ' + osob(suma(lista)) + '. ',
+        pelny ? el('span', { class: 'pelny-napis', text: 'Termin pełny' }) : (wolne + ' ' + odmiana(wolne, 'wolne miejsce', 'wolne miejsca', 'wolnych miejsc'))
+      ]);
+      var tresc = el('div', { class: 'slot-tresc' }, [
+        el('div', { class: 'slot-glowa' }, [okna, licznik,
+          el('button', { type: 'button', class: 'btn btn-maly', onclick: function () { otworz(null, stan.dzien, g[0]); } }, ['+ Dodaj'])])
+      ]);
+      tresc.appendChild(lista.length ? tabela(lista, false) : el('p', { class: 'pusto', text: 'Nikt się jeszcze nie zapisał.' }));
+      arkusz.appendChild(el('section', { class: 'slot' + (pelny ? ' pelny' : ''), 'aria-label': 'Godzina ' + zakres(g[0]) }, [
+        el('div', { class: 'slot-czas' }, [el('span', { class: 'slot-od', text: godz(g[0]) }), el('span', { class: 'slot-do', text: 'do ' + godz(g[1]) })]),
+        tresc
+      ]));
+    });
+    rozklad.appendChild(arkusz);
+  }
+
+  function rysujWyniki(fraza) {
+    var trafienia = stan.wpisy.filter(function (w) {
+      return (w.imie_nazwisko + ' ' + w.nr_sluzbowy + ' ' + w.telefon + ' ' + w.uwagi).toLowerCase().indexOf(fraza) >= 0;
+    });
+    var r = $('rozklad');
+    r.appendChild(el('h2', { class: 'wyniki-naglowek', text: trafienia.length ? 'Znalezione zapisy: ' + trafienia.length : 'Nie ma takiego zapisu' }));
+    var arkusz = el('div', { class: 'rozklad wyniki' });
+    if (!trafienia.length) arkusz.appendChild(el('p', { class: 'pusto', text: 'Sprawdź pisownię albo szukaj po numerze służbowym lub telefonie.' }));
+    else arkusz.appendChild(tabela(trafienia, true));
+    r.appendChild(arkusz);
+  }
+
+  function tabela(lista, zTerminem) {
+    var tb = el('tbody');
+    lista.forEach(function (w) {
+      var href = w.telefon ? 'tel:' + w.telefon.replace(/[^+0-9]/g, '') : null;
+      var opis = [w.nr_sluzbowy ? 'nr ' + w.nr_sluzbowy : 'bez numeru służbowego', w.uwagi].filter(Boolean).join(', ');
+      tb.appendChild(el('tr', { class: (w.obecny ? 'obecny' : '') + (w.id === stan.swiezy ? ' swiezy' : '') }, [
+        el('td', { class: 'kol-obecny' }, [el('button', {
+          type: 'button', class: 'ptaszek' + (w.obecny ? ' tak' : ''), 'aria-pressed': String(!!w.obecny),
+          'aria-label': (w.obecny ? 'Przyszedł: ' : 'Zaznacz, że przyszedł: ') + w.imie_nazwisko, title: w.obecny ? 'Przyszedł' : 'Zaznacz, że przyszedł',
+          onclick: function (ev) { obecnosc(w, ev.currentTarget); }
+        }, ['✓'])]),
+        el('td', { class: 'kol-osoba' }, [
+          zTerminem ? el('span', { class: 'termin-wyniku', text: etykietaDnia(w.dzien) + ', ' + zakres(w.godzina) }) : null,
+          el('b', { text: w.imie_nazwisko }),
+          w.zrodlo === 'biuro' ? el('span', { class: 'ze-strony', title: 'Zapis ze strony dla biura', text: 'ze strony' }) : null,
+          el('span', { class: 'opis', text: opis }),
+          href ? el('a', { class: 'tel-waski', href: href, text: w.telefon }) : null
+        ]),
+        el('td', { class: 'kol-tel' }, [href ? el('a', { href: href, text: w.telefon }) : null]),
+        el('td', { class: 'kol-ile', text: osob(w.osoby) }),
+        el('td', { class: 'kol-akcje' }, [el('button', { type: 'button', class: 'btn btn-maly btn-cichy', onclick: function () { otworz(w); } }, ['Edytuj'])])
+      ]));
+    });
+    return el('table', { class: 'wpisy' }, [tb]);
+  }
+
+  $('szukaj').addEventListener('input', rysuj);
+
+  // ------------------------------------------------------------------ obecność
+  function obecnosc(w, btn) {
+    btn.disabled = true;
+    api({ akcja: 'obecny', id: w.id, obecny: !w.obecny }).then(function (j) {
+      zamien(j.wpis); rysuj();
+    }, function (e) { pokaz($('blad-panelu'), opisBledu(e)); if (e.kod === 'brak') wczytaj(true); btn.disabled = false; });
+  }
+  function zamien(wpis) {
+    var i = stan.wpisy.findIndex(function (x) { return x.id === wpis.id; });
+    if (i >= 0) stan.wpisy[i] = wpis; else stan.wpisy.push(wpis);
+    stan.wpisy.sort(function (a, b) { return (a.dzien + a.godzina + a.utworzono).localeCompare(b.dzien + b.godzina + b.utworzono); });
+  }
+  function oznaczSwiezy(id) {
+    stan.swiezy = id;
+    setTimeout(function () { if (stan.swiezy === id) stan.swiezy = null; }, 2500);
+  }
+
+  // ------------------------------------------------------------------ okno zapisu
+  var okno = $('okno-zapisu');
+  function ustawOsoby(n) { stan.osoby = Math.max(1, Math.min(stan.konf.max_osob, n)); $('z-osoby').textContent = stan.osoby; }
+  $('z-minus').addEventListener('click', function () { ustawOsoby(stan.osoby - 1); });
+  $('z-plus').addEventListener('click', function () { ustawOsoby(stan.osoby + 1); });
+  $('z-anuluj').addEventListener('click', function () { okno.close(); });
+  $('z-zamknij').addEventListener('click', function () { okno.close(); });
+
+  function kasujPotwierdzenia() {
+    stan.potwierdzLimit = false; stan.potwierdzDuplikat = false;
+    pokaz($('z-ostrzezenie'), ''); $('z-zapisz').textContent = 'Zapisz';
+  }
+
+  function rysujSiatke() {
+    var s = $('z-termin'); s.textContent = '';
+    s.style.setProperty('--dni', stan.konf.dni.length);
+    stan.konf.dni.forEach(function (d) {
+      var p = d.split('-');
+      s.appendChild(el('div', { class: 'siatka-dzien', 'aria-hidden': 'true' }, [skrotDnia(d), el('b', { text: p[2] + '.' + p[1] })]));
+    });
+    stan.konf.godziny.forEach(function (g) {
+      stan.konf.dni.forEach(function (d) {
+        var klucz = d + '|' + g[0];
+        var zajete = wTerminie(d, g[0]).filter(function (w) { return !stan.edytowany || w.id !== stan.edytowany.id; }).length;
+        var wolne = stan.konf.limit - zajete;
+        var wybrana = stan.termin === klucz;
+        s.appendChild(el('button', {
+          type: 'button', role: 'radio', 'aria-checked': String(wybrana),
+          class: 'komorka' + (wolne <= 0 ? ' pelna' : '') + (wybrana ? ' wybrana' : ''),
+          'aria-label': etykietaDnia(d) + ', ' + zakres(g[0]) + ', ' + (wolne > 0 ? 'wolne miejsca: ' + wolne : 'termin pełny'),
+          onclick: function () { stan.termin = klucz; kasujPotwierdzenia(); rysujSiatke(); }
+        }, [el('b', { text: godz(g[0]) }), wolne > 0
+          ? el('span', {}, [String(wolne), el('em', { text: ' ' + odmiana(wolne, 'wolne', 'wolne', 'wolnych') })])
+          : el('span', { text: 'pełny' })]));
+      });
+    });
+  }
+
+  function pierwszyWolny() {
+    var dni = [stan.dzien].concat(stan.konf.dni.filter(function (d) { return d !== stan.dzien; }));
+    for (var i = 0; i < dni.length; i++) {
+      for (var j = 0; j < stan.konf.godziny.length; j++) {
+        var od = stan.konf.godziny[j][0];
+        if (wTerminie(dni[i], od).length < stan.konf.limit) return dni[i] + '|' + od;
+      }
+    }
+    return stan.dzien + '|' + stan.konf.godziny[0][0];
+  }
+
+  function otworz(wpis, dzien, od) {
+    stan.edytowany = wpis || null;
+    stan.termin = wpis ? wpis.dzien + '|' + wpis.godzina : (dzien ? dzien + '|' + od : pierwszyWolny());
+    stan.potwierdzUsun = false;
+    $('tytul-zapisu').textContent = wpis ? 'Zmiana zapisu' : 'Nowy zapis';
+    $('z-imie').value = wpis ? wpis.imie_nazwisko : '';
+    $('z-nr').value = wpis ? wpis.nr_sluzbowy : '';
+    $('z-telefon').value = wpis ? wpis.telefon : '';
+    $('z-uwagi').value = wpis ? wpis.uwagi : '';
+    ustawOsoby(wpis ? wpis.osoby : 1);
+    var usun = $('z-usun'); usun.hidden = !wpis; usun.textContent = 'Usuń zapis'; usun.classList.remove('potwierdz');
+    pokaz($('z-blad'), '');
+    kasujPotwierdzenia();
+    rysujSiatke();
+    okno.showModal();
+    setTimeout(function () { $('z-imie').focus(); }, 50);
+  }
+  $('nowy').addEventListener('click', function () { otworz(null); });
+  $('z-nr').addEventListener('change', kasujPotwierdzenia);
+
+  $('z-usun').addEventListener('click', function () {
+    var btn = $('z-usun'), w = stan.edytowany;
+    if (!w) return;
+    if (!stan.potwierdzUsun) {
+      stan.potwierdzUsun = true; btn.textContent = 'Na pewno usunąć?'; btn.classList.add('potwierdz');
+      return;
+    }
+    btn.disabled = true;
+    api({ akcja: 'usun', id: w.id }).then(function () {
+      stan.wpisy = stan.wpisy.filter(function (x) { return x.id !== w.id; });
+      okno.close(); rysuj();
+      toast('Usunięto zapis: ' + w.imie_nazwisko + ', ' + etykietaDnia(w.dzien) + ', ' + godz(w.godzina));
+    }, function (e) { pokaz($('z-blad'), opisBledu(e)); if (e.kod === 'brak') { okno.close(); wczytaj(true); } })
+      .then(function () { btn.disabled = false; });
+  });
+
+  $('form-zapisu').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    pokaz($('z-blad'), '');
+    var t = (stan.termin || '').split('|');
+    var imie = $('z-imie').value.trim();
+    if (imie.length < 3) { pokaz($('z-blad'), 'Wpisz imię i nazwisko.'); $('z-imie').focus(); return; }
+    var dane = {
+      akcja: stan.edytowany ? 'zmien' : 'dodaj', id: stan.edytowany ? stan.edytowany.id : undefined,
+      dzien: t[0], godzina: t[1], imie_nazwisko: imie, nr_sluzbowy: $('z-nr').value.trim(), telefon: $('z-telefon').value.trim(),
+      osoby: stan.osoby, uwagi: $('z-uwagi').value.trim(),
+      mimo_limitu: !!stan.potwierdzLimit, mimo_duplikatu: !!stan.potwierdzDuplikat
+    };
+    var btn = $('z-zapisz');
+    var bylaZmiana = !!stan.edytowany;
+    btn.disabled = true; btn.textContent = 'Zapisuję…';
+    api(dane).then(function (j) {
+      zamien(j.wpis); oznaczSwiezy(j.wpis.id);
+      stan.dzien = j.wpis.dzien; $('szukaj').value = '';
+      okno.close(); rysuj();
+      toast((bylaZmiana ? 'Zmieniono: ' : 'Zapisano: ') + j.wpis.imie_nazwisko + ', ' + etykietaDnia(j.wpis.dzien) + ', ' + godz(j.wpis.godzina) + ', ' + osob(j.wpis.osoby));
+    }, function (e) {
+      btn.textContent = 'Zapisz';
+      if (e.kod === 'pelny') {
+        stan.potwierdzLimit = true;
+        pokaz($('z-ostrzezenie'), 'Ten termin ma już ' + e.dane.zajete + ' z ' + e.dane.limit + ' pracowników. Wybierz inny albo zapisz ponad limit.');
+        btn.textContent = 'Zapisz ponad limit';
+      } else if (e.kod === 'duplikat') {
+        stan.potwierdzDuplikat = true;
+        var kto = (e.dane.wpisy || []).map(function (w) { return w.imie_nazwisko + ' (' + etykietaDnia(w.dzien) + ', ' + zakres(w.godzina) + ')'; }).join(', ');
+        pokaz($('z-ostrzezenie'), 'Ten numer służbowy jest już zapisany: ' + kto + '. Jeśli to na pewno drugi zapis, zapisz mimo to.');
+        btn.textContent = 'Zapisz mimo to';
+      } else {
+        pokaz($('z-blad'), opisBledu(e));
+        if (e.kod === 'brak') { okno.close(); wczytaj(true); }
+      }
+    }).then(function () { btn.disabled = false; });
+  });
+
+  // ------------------------------------------------------------------ wydruk i eksport
+  $('drukuj').addEventListener('click', function () { $('szukaj').value = ''; rysuj(); window.print(); });
+
+  $('eksport').addEventListener('click', function () {
+    var bezpieczne = function (v) {
+      var s = String(v == null ? '' : v);
+      if (/^[=+\-@\t\r]/.test(s) && !/^\+[0-9 ()-]+$/.test(s)) s = "'" + s;
+      return '"' + s.replace(/"/g, '""') + '"';
+    };
+    var wiersze = [['Dzień', 'Godzina', 'Imię i nazwisko', 'Nr służbowy', 'Telefon', 'Liczba osób', 'Uwagi', 'Przyszedł', 'Źródło', 'Dodano']];
+    stan.wpisy.forEach(function (w) {
+      wiersze.push([etykietaDnia(w.dzien), zakres(w.godzina), w.imie_nazwisko, w.nr_sluzbowy, w.telefon, w.osoby, w.uwagi,
+        w.obecny ? 'tak' : 'nie', w.zrodlo === 'biuro' ? 'strona' : 'telefon', new Date(w.utworzono).toLocaleString('pl-PL', { timeZone: 'Europe/Warsaw' })]);
+    });
+    var csv = '﻿' + wiersze.map(function (r) { return r.map(bezpieczne).join(';'); }).join('\r\n');
+    var a = el('a', { href: URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })), download: 'zapisy-' + new Date().toISOString().slice(0, 10) + '.csv' });
+    document.body.appendChild(a); a.click(); a.remove();
+    toast('Pobrano plik z ' + stan.wpisy.length + ' ' + odmiana(stan.wpisy.length, 'zapisem', 'zapisami', 'zapisami'));
+  });
+
+  // ------------------------------------------------------------------ historia zmian (dziennik)
+  var AKCJE = { dodano: 'Dodano:', zapis_strona: 'Zapis ze strony:', zmieniono: 'Zmieniono:', usunieto: 'Usunięto:', obecnosc: 'Obecność:', przywrocono: 'Przywrócono:' };
+  var historia = { wpisy: [], przywrocone: [] };
+
+  function czasWpisu(iso) {
+    var d = new Date(iso);
+    var dzien = d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Warsaw' });
+    var dzis = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Warsaw' });
+    var g = d.toLocaleTimeString('pl-PL', { timeZone: 'Europe/Warsaw', hour: '2-digit', minute: '2-digit' });
+    var p = dzien.split('-');
+    return (dzien === dzis ? 'dziś' : p[2] + '.' + p[1]) + ', ' + g;
+  }
+  function terminWpisu(w) { return w && w.dzien && w.godzina ? etykietaDnia(w.dzien) + ', ' + godz(w.godzina) : ''; }
+  function opisZapisu(w) { return [w.imie_nazwisko, terminWpisu(w), w.osoby ? osob(w.osoby) : ''].filter(Boolean).join(', '); }
+  function roznice(a, b) {
+    var r = [], brak = function (v) { return v || 'brak'; };
+    if (a.dzien !== b.dzien || a.godzina !== b.godzina) r.push('termin ' + terminWpisu(a) + ' → ' + terminWpisu(b));
+    if (a.osoby !== b.osoby) r.push('osoby ' + a.osoby + ' → ' + b.osoby);
+    if (a.imie_nazwisko !== b.imie_nazwisko) r.push('imię i nazwisko ' + a.imie_nazwisko + ' → ' + b.imie_nazwisko);
+    if (a.nr_sluzbowy !== b.nr_sluzbowy) r.push('numer ' + brak(a.nr_sluzbowy) + ' → ' + brak(b.nr_sluzbowy));
+    if (a.telefon !== b.telefon) r.push('telefon ' + brak(a.telefon) + ' → ' + brak(b.telefon));
+    if (a.uwagi !== b.uwagi) r.push('uwagi ' + brak(a.uwagi) + ' → ' + brak(b.uwagi));
+    if (a.obecny !== b.obecny) r.push(b.obecny ? 'odhaczona obecność' : 'cofnięta obecność');
+    return r;
+  }
+  function wpisHistorii(h) {
+    var dane = h.po || h.przed || {}, tytul, szczegoly = [];
+    if (h.akcja === 'zmieniono' && h.przed && h.po) { tytul = h.po.imie_nazwisko + ', ' + terminWpisu(h.po); szczegoly = roznice(h.przed, h.po); }
+    else if (h.akcja === 'obecnosc') { tytul = dane.imie_nazwisko + ', ' + terminWpisu(dane); szczegoly = [dane.obecny ? 'odhaczona obecność' : 'cofnięta obecność']; }
+    else tytul = opisZapisu(dane);
+    var przywrocony = historia.przywrocone.indexOf(h.id) >= 0;
+    return el('li', { class: 'h-wpis h-' + h.akcja }, [
+      el('div', { class: 'h-czas', text: czasWpisu(h.kiedy) }),
+      el('div', {}, [
+        el('span', { class: 'h-co', text: AKCJE[h.akcja] || h.akcja }), ' ', el('span', { text: tytul || '' }),
+        szczegoly.length ? el('span', { class: 'h-szczegoly', text: szczegoly.join('; ') }) : null,
+        el('span', { class: 'h-kto', text: 'Kto: ' + (h.kto || 'nieznany') + (h.akcja === 'usunieto' && przywrocony ? '. Zapis został przywrócony.' : '') }),
+        h.akcja === 'usunieto' && h.przed && !przywrocony
+          ? el('button', { type: 'button', class: 'btn btn-maly h-przywroc', onclick: function (ev) { przywroc(h, ev.currentTarget); } }, ['Przywróć ten zapis'])
+          : null
+      ])
+    ]);
+  }
+  function rysujHistorie() {
+    var fraza = $('h-szukaj').value.trim().toLowerCase();
+    var lista = $('h-lista'); lista.textContent = '';
+    var pasujace = historia.wpisy.map(wpisHistorii).filter(function (li) { return !fraza || li.textContent.toLowerCase().indexOf(fraza) >= 0; });
+    pasujace.forEach(function (li) { lista.appendChild(li); });
+    $('h-stan').textContent = historia.wpisy.length ? 'Nic nie pasuje do wyszukiwania.' : 'Jeszcze nie ma żadnych zmian.';
+    $('h-stan').hidden = pasujace.length > 0;
+  }
+  function wczytajHistorie() {
+    pokaz($('h-blad'), '');
+    $('h-stan').textContent = 'Wczytywanie…'; $('h-stan').hidden = false;
+    return api({ akcja: 'dziennik' }).then(function (j) {
+      historia.wpisy = j.wpisy || []; historia.przywrocone = j.przywrocone || [];
+      var n = j.nieudane || { panel: 0, strona: 0 };
+      var alarm = $('h-nieudane');
+      alarm.textContent = 'Nieudane próby wejścia w ostatniej dobie: do panelu ' + n.panel + ', na stronę dla biura ' + n.strona + '.' +
+        (n.panel >= 5 ? ' To sporo. Jeśli to nie pomyłki, warto zmienić hasło.' : '');
+      alarm.classList.toggle('uwaga', n.panel >= 5 || n.strona >= 10);
+      rysujHistorie();
+    }, function (e) {
+      if (e.kod === 'haslo') { wyloguj(); return; }
+      $('h-stan').hidden = true;
+      pokaz($('h-blad'), opisBledu(e));
+    });
+  }
+  function przywroc(h, btn) {
+    btn.disabled = true; btn.textContent = 'Przywracam…';
+    api({ akcja: 'przywroc', id: h.id }).then(function (j) {
+      toast('Przywrócono: ' + opisZapisu(j.wpis));
+      stan.dzien = j.wpis.dzien; $('szukaj').value = '';
+      zamien(j.wpis); oznaczSwiezy(j.wpis.id); rysuj();
+      return wczytajHistorie();
+    }, function (e) {
+      btn.disabled = false; btn.textContent = 'Przywróć ten zapis';
+      if (e.kod === 'haslo') { wyloguj(); return; }
+      if (e.kod === 'przywrocony') { toast('Ten zapis już został przywrócony'); wczytajHistorie(); return; }
+      pokaz($('h-blad'), opisBledu(e));
+    });
+  }
+  $('historia').addEventListener('click', function () {
+    $('h-szukaj').value = ''; $('h-lista').textContent = '';
+    $('okno-historii').showModal();
+    wczytajHistorie();
+  });
+  $('h-zamknij').addEventListener('click', function () { $('okno-historii').close(); });
+  $('h-szukaj').addEventListener('input', rysujHistorie);
+
+  // ------------------------------------------------------------------ start
+  var zapamietane = '', zapamietanyKto = '';
+  try { zapamietane = sessionStorage.getItem(KLUCZ) || ''; zapamietanyKto = sessionStorage.getItem(KLUCZ_KTO) || ''; } catch (e) {}
+  if (zapamietane && zapamietanyKto) zaloguj(zapamietane, zapamietanyKto).catch(function () { wyloguj(); });
+  else $('kto').focus();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Zapisy – strona wewnętrzna</title>
+<link rel="icon" href="data:,">
+<style>
+  @font-face { font-family: "Outfit"; font-weight: 700; font-display: swap; src: url(../fonts/outfit-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Outfit"; font-weight: 700; font-display: swap; src: url(../fonts/outfit-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Outfit"; font-weight: 800; font-display: swap; src: url(../fonts/outfit-latin-800-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Outfit"; font-weight: 800; font-display: swap; src: url(../fonts/outfit-latin-ext-800-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Roboto"; font-weight: 400; font-display: swap; src: url(../fonts/roboto-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Roboto"; font-weight: 400; font-display: swap; src: url(../fonts/roboto-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Roboto"; font-weight: 500; font-display: swap; src: url(../fonts/roboto-latin-500-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Roboto"; font-weight: 500; font-display: swap; src: url(../fonts/roboto-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Roboto"; font-weight: 700; font-display: swap; src: url(../fonts/roboto-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Roboto"; font-weight: 700; font-display: swap; src: url(../fonts/roboto-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root {
+    --morski: #0A5A5A;
+    --morski-ciemny: #073B3B;
+    --morski-mgla: #E6F0EF;
+    --morski-linia: #A9CAC7;
+    --snieg: #F3F7F6;
+    --czerwien: #C41D0F;
+    --czerwien-tekst: #A3170B;
+    --zloto: #F2B53A;
+    --tusz: #102525;
+    --szary: #56696A;
+    --linia: #D5E2E1;
+    --display: "Outfit", "Roboto", system-ui, sans-serif;
+    --tekst: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--snieg); color: var(--tusz); font: 400 17px/1.5 var(--tekst); }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 3px solid var(--zloto); outline-offset: 2px; }
+  a { color: var(--morski); }
+  a[href^="tel:"] { white-space: nowrap; }
+
+  /* Wczytywanie i bramka */
+  .ladowanie { min-height: 100vh; display: grid; place-items: center; color: var(--szary); }
+  .bramka { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+  .bramka-karta { width: 100%; max-width: 400px; background: #fff; border-radius: 18px; padding: 32px 28px;
+    box-shadow: 0 1px 2px rgba(16,37,37,.06), 0 12px 32px rgba(16,37,37,.08); }
+  .bramka h1 { font: 800 28px/1.15 var(--display); color: var(--morski-ciemny); margin: 0 0 8px; }
+  .bramka p { margin: 0 0 20px; color: var(--szary); }
+  .bramka label { display: block; font-weight: 500; margin-bottom: 6px; }
+  .bramka .blad { color: var(--czerwien-tekst); margin: 12px 0 0; font-size: 15px; }
+
+  /* Strona zapisów */
+  .kolumna { max-width: 680px; margin: 0 auto; }
+  .kartka { margin: 0; }
+  .kartka img { display: block; width: 100%; height: auto; aspect-ratio: 1276 / 910; object-fit: cover; background: var(--morski); }
+  .arkusz { position: relative; margin-top: -26px; background: #fff; border-radius: 24px 24px 0 0; padding: 28px 20px 36px; }
+  @media (min-width: 720px) {
+    .kartka { padding: 24px 24px 0; }
+    .kartka img { border-radius: 22px; max-height: 440px; }
+    .arkusz { margin: -56px 44px 0; border-radius: 22px; padding: 36px 40px 40px;
+      box-shadow: 0 1px 2px rgba(16,37,37,.06), 0 18px 40px rgba(16,37,37,.10); }
+  }
+  h1.tytul { font: 800 clamp(27px, 6vw, 36px)/1.12 var(--display); color: var(--morski-ciemny); margin: 0 0 12px; letter-spacing: -0.01em; }
+  h1.tytul:focus { outline: none; }
+  .wstep { margin: 0 0 18px; max-width: 54ch; color: #253b3b; }
+  .fakty { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; padding: 14px 18px; background: var(--morski-mgla); border-radius: 14px; font-size: 16px; }
+  .fakty dt { font-weight: 700; color: var(--morski-ciemny); }
+  .fakty dd { margin: 0; }
+  .uwaga { margin: 20px 0 0; padding: 14px 16px; border-radius: 12px; background: #FFF4DA; }
+
+  fieldset { border: 0; padding: 0; margin: 30px 0 0; min-width: 0; }
+  legend { display: flex; align-items: center; gap: 10px; padding: 0; margin-bottom: 12px; font: 700 21px/1.2 var(--display); color: var(--morski-ciemny); }
+  .nr { display: inline-grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 50%; background: var(--morski); color: #fff; font: 700 16px/1 var(--display); }
+
+  .opcja { position: relative; display: block; cursor: pointer; }
+  .opcja input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+  .opcja .tresc { display: block; border: 2px solid var(--linia); border-radius: 14px; background: #fff; transition: border-color .15s, background-color .15s; }
+  .opcja:hover input:not(:disabled):not(:checked) + .tresc { border-color: var(--morski-linia); }
+  .opcja input:checked + .tresc { border-color: var(--morski); background: var(--morski); color: #fff; }
+  .opcja input:focus-visible + .tresc { outline: 3px solid var(--zloto); outline-offset: 2px; }
+  .opcja input:disabled + .tresc { background: var(--snieg); border-color: var(--snieg); color: #7C8E8E; cursor: not-allowed; }
+
+  .dni { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (min-width: 560px) { .dni { grid-template-columns: repeat(4, 1fr); } }
+  .dzien .tresc { padding: 12px 14px 13px; }
+  .dzien .tydz { display: block; font-size: 15px; color: var(--szary); }
+  .dzien .data { display: block; font: 800 27px/1.1 var(--display); margin: 1px 0 3px; }
+  .dzien .wolne { display: block; font-size: 14px; font-weight: 500; color: var(--morski); }
+  .dzien input:checked + .tresc .tydz, .dzien input:checked + .tresc .wolne { color: #D8EAE8; }
+  .dzien input:disabled + .tresc .tydz, .dzien input:disabled + .tresc .wolne { color: inherit; }
+
+  .kursy { display: flex; flex-direction: column; gap: 8px; }
+  .kurs .tresc { display: grid; grid-template-columns: 88px 1fr; grid-template-areas: "czas stan" "czas okna"; align-items: center; gap: 5px 14px; padding: 12px 16px; }
+  .kurs .czas { grid-area: czas; font: 800 26px/1 var(--display); }
+  .kurs .czas small { display: block; margin-top: 5px; font: 400 13px/1.2 var(--tekst); color: var(--szary); }
+  .kurs .stan { grid-area: stan; font-weight: 500; }
+  .kurs .okna { grid-area: okna; display: flex; flex-wrap: wrap; gap: 4px; }
+  .kurs .okna i { width: 15px; height: 11px; border-radius: 3px; border: 1.5px solid var(--morski-linia); }
+  .kurs .okna i.z { background: var(--morski-linia); }
+  .kurs input:checked + .tresc .czas small { color: #D8EAE8; }
+  .kurs input:checked + .tresc .okna i { border-color: rgba(255,255,255,.55); }
+  .kurs input:checked + .tresc .okna i.z { background: rgba(255,255,255,.55); border-color: transparent; }
+  .kurs input:checked + .tresc .okna i.ty { background: var(--zloto); border-color: var(--zloto); }
+  .kurs input:disabled + .tresc .czas small { color: inherit; }
+  .kurs input:disabled + .tresc .okna { opacity: .45; }
+  .pusto { margin: 0; padding: 14px 16px; border: 2px dashed var(--linia); border-radius: 14px; color: var(--szary); }
+
+  .pole { margin-top: 16px; }
+  fieldset > .pole:first-of-type, .bramka .pole { margin-top: 0; }
+  .pole label, .pole .etykieta { display: block; font-weight: 500; margin-bottom: 6px; }
+  .pole .podpowiedz { font-weight: 400; color: var(--szary); font-size: 15px; }
+  .pole input { width: 100%; min-height: 52px; padding: 12px 14px; border: 2px solid var(--linia); border-radius: 12px; background: #fff; font-size: 17px; }
+  .pole input:hover { border-color: var(--morski-linia); }
+  .pole input:focus { border-color: var(--morski); outline: none; box-shadow: 0 0 0 3px rgba(242,181,58,.55); }
+  .pole input[aria-invalid="true"] { border-color: var(--czerwien-tekst); }
+  .dwa { display: grid; grid-template-columns: 1fr; column-gap: 14px; }
+  @media (min-width: 560px) { .dwa { grid-template-columns: 1fr 1fr; } .dwa .pole { margin-top: 16px; } }
+  .podpowiedz-pola { margin: 6px 0 0; font-size: 14px; color: var(--szary); }
+  .blad-pola { margin: 6px 0 0; color: var(--czerwien-tekst); font-size: 15px; }
+  .blad-pola:empty { display: none; }
+
+  .licznik { display: flex; align-items: center; gap: 12px; }
+  .licznik button { width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--morski); background: #fff; color: var(--morski); font: 700 26px/1 var(--display); display: grid; place-items: center; padding: 0 0 2px; }
+  .licznik button:hover:not(:disabled) { background: var(--morski-mgla); }
+  .licznik button:disabled { border-color: var(--linia); color: var(--linia); cursor: not-allowed; }
+  .licznik output { min-width: 2ch; text-align: center; font: 800 34px/1 var(--display); color: var(--morski-ciemny); }
+  .licznik .opis { color: var(--szary); }
+
+  .blad-ogolny { margin: 22px 0 0; padding: 13px 16px; border-radius: 12px; background: #FDECEA; color: #7E1308; }
+  .blad-ogolny:empty { display: none; }
+  .zapisz { display: block; width: 100%; min-height: 58px; margin-top: 26px; border: 0; border-radius: 14px; background: var(--czerwien); color: #fff; font: 700 19px/1 var(--display); letter-spacing: .01em; }
+  .zapisz:hover:not(:disabled) { background: #A8180B; }
+  .zapisz:disabled { opacity: .7; cursor: progress; }
+  .drobne { margin: 14px 0 0; font-size: 15px; color: var(--szary); text-align: center; }
+
+  /* Bilet po zapisie */
+  .bilet { position: relative; display: grid; grid-template-columns: 1fr 104px; margin-top: 18px; border-radius: 16px; overflow: hidden;
+    box-shadow: 0 1px 2px rgba(16,37,37,.08), 0 14px 34px rgba(16,37,37,.14); }
+  .bilet-glowna { padding: 20px 22px 22px; background: var(--morski); color: #fff; }
+  .bilet-glowna .co { font-size: 14px; color: #CFE3E1; }
+  .bilet-glowna .kiedy { margin: 8px 0 0; font: 800 25px/1.15 var(--display); }
+  .bilet-glowna .godz { margin: 4px 0 14px; font: 800 40px/1 var(--display); color: var(--zloto); letter-spacing: -0.01em; }
+  .bilet-glowna .kto { font-weight: 500; }
+  .bilet-glowna .gdzie { font-size: 15px; color: #CFE3E1; }
+  .bilet-odcinek { position: relative; display: grid; place-items: center; background: var(--zloto); border-left: 2px dashed rgba(7,59,59,.4); }
+  .bilet-odcinek::before, .bilet-odcinek::after { content: ""; position: absolute; left: -12px; width: 22px; height: 22px; border-radius: 50%; background: #fff; }
+  .bilet-odcinek::before { top: -11px; }
+  .bilet-odcinek::after { bottom: -11px; }
+  .stempel { transform: rotate(-9deg); padding: 7px 8px; border: 2px solid rgba(163,23,11,.8); border-radius: 8px; color: var(--czerwien-tekst); font: 700 15px/1.3 var(--display); text-align: center; letter-spacing: .03em; }
+  .bilet.swiezy .stempel { animation: stempel .5s cubic-bezier(.2,.9,.3,1.25) .3s both; }
+  @keyframes stempel { from { opacity: 0; transform: rotate(-9deg) scale(1.7); } 55% { opacity: 1; } to { opacity: 1; transform: rotate(-9deg) scale(1); } }
+  @media (max-width: 420px) { .bilet { grid-template-columns: 1fr 86px; } .bilet-glowna { padding: 18px 16px 20px; } .bilet-glowna .godz { font-size: 34px; } }
+  @media (prefers-reduced-motion: reduce) { .bilet.swiezy .stempel { animation: none; } .opcja .tresc { transition: none; } }
+
+  .po-zapisie { margin: 24px 0 0; padding: 0; list-style: none; }
+  .po-zapisie li { position: relative; padding-left: 26px; margin-top: 8px; }
+  .po-zapisie li::before { content: ""; position: absolute; left: 4px; top: .55em; width: 10px; height: 10px; border-radius: 50%; background: var(--zloto); }
+  .akcje { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 24px; }
+  .przycisk { min-height: 50px; padding: 0 22px; border: 2px solid var(--morski); border-radius: 12px; background: #fff; color: var(--morski); font-weight: 700; }
+  .przycisk:hover { background: var(--morski-mgla); }
+  .przycisk.pelny { background: var(--morski); color: #fff; }
+  .przycisk.pelny:hover { background: var(--morski-ciemny); }
+  .link { border: 0; background: none; padding: 6px 0; color: var(--morski); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+
+  .stopka { max-width: 680px; margin: 0 auto; padding: 22px 24px 44px; font-size: 14px; color: var(--szary); }
+  @media (min-width: 720px) { .stopka { padding: 26px 68px 48px; } }
+</style>
+</head>
+<body>
+
+<div id="ladowanie" class="ladowanie">Wczytywanie…</div>
+
+<main id="bramka" class="bramka" hidden>
+  <div class="bramka-karta">
+    <h1>Strona wewnętrzna</h1>
+    <p>Otwórz link z ogłoszenia wewnętrznego albo wpisz kod dostępu.</p>
+    <form id="bramka-form" novalidate>
+      <label for="kod">Kod dostępu</label>
+      <div class="pole"><input id="kod" name="kod" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+      <button type="submit" id="bramka-dalej" class="zapisz">Dalej</button>
+      <p id="bramka-blad" class="blad" role="alert"></p>
+    </form>
+  </div>
+</main>
+
+<div id="aplikacja" hidden>
+  <div class="kolumna">
+    <figure class="kartka"><img id="kartka" alt="" width="1276" height="910"></figure>
+
+    <main class="arkusz">
+      <section id="sekcja-zapis" aria-labelledby="tytul-zapis">
+        <h1 id="tytul-zapis" class="tytul" tabindex="-1" data-t="tytul"></h1>
+        <p class="wstep" data-t="wstep"></p>
+        <dl class="fakty">
+          <dt>Gdzie</dt><dd data-t="gdzie"></dd>
+          <dt>Wejście</dt><dd data-t="wejscie"></dd>
+          <dt>Wizyta</dt><dd>45 minut, z rodziną i dziećmi</dd>
+        </dl>
+        <p id="brak-miejsc" class="uwaga" hidden>Wszystkie terminy są już zajęte. Zadzwoń do <span data-t="kontakt_dop"></span> (<a data-tel></a>), może zwolni się miejsce.</p>
+
+        <form id="formularz" novalidate>
+          <fieldset>
+            <legend><span class="nr" aria-hidden="true">1</span>Wybierz dzień</legend>
+            <div id="dni" class="dni"></div>
+            <p id="blad-dni" class="blad-pola" role="alert"></p>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="nr" aria-hidden="true">2</span>Wybierz godzinę</legend>
+            <div id="godziny" class="kursy"></div>
+            <p id="blad-godziny" class="blad-pola" role="alert"></p>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="nr" aria-hidden="true">3</span>Twoje dane</legend>
+            <div class="pole">
+              <label for="imie">Imię i nazwisko</label>
+              <input id="imie" name="imie" autocomplete="name" maxlength="120" aria-describedby="blad-imie">
+              <p id="blad-imie" class="blad-pola"></p>
+            </div>
+            <div class="dwa">
+              <div class="pole">
+                <label for="nr">Numer służbowy</label>
+                <input id="nr" name="nr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" aria-describedby="blad-nr">
+                <p id="blad-nr" class="blad-pola"></p>
+              </div>
+              <div class="pole">
+                <label for="telefon">Telefon <span class="podpowiedz">(nieobowiązkowy)</span></label>
+                <input id="telefon" name="telefon" type="tel" autocomplete="tel" maxlength="30" aria-describedby="podp-telefon blad-telefon">
+                <p id="podp-telefon" class="podpowiedz-pola">Przyda się, gdyby trzeba było przesunąć termin.</p>
+                <p id="blad-telefon" class="blad-pola"></p>
+              </div>
+            </div>
+            <div class="pole">
+              <span class="etykieta" id="etykieta-osoby">Ile osób przyjdzie, razem z Tobą?</span>
+              <div class="licznik" role="group" aria-labelledby="etykieta-osoby">
+                <button type="button" id="mniej" aria-label="Jedna osoba mniej">−</button>
+                <output id="osoby" aria-live="polite">1</output>
+                <button type="button" id="wiecej" aria-label="Jedna osoba więcej">+</button>
+                <span class="opis" id="osoby-opis">osoba</span>
+              </div>
+            </div>
+          </fieldset>
+
+          <p id="blad-ogolny" class="blad-ogolny" role="alert"></p>
+          <button type="submit" id="zapisz" class="zapisz">Zapisz się</button>
+          <p class="drobne">Zmiana albo odwołanie zapisu: zadzwoń do <span data-t="kontakt_dop"></span>, <a data-tel></a>.</p>
+        </form>
+      </section>
+
+      <section id="sekcja-bilet" aria-labelledby="bilet-tytul" hidden>
+        <h1 id="bilet-tytul" class="tytul" tabindex="-1">Gotowe, zapis przyjęty</h1>
+        <div id="bilet" class="bilet">
+          <div class="bilet-glowna">
+            <div class="co" data-t="co"></div>
+            <p class="kiedy" id="b-kiedy"></p>
+            <p class="godz" id="b-godz"></p>
+            <div class="kto" id="b-kto"></div>
+            <div class="gdzie" data-t="gdzie"></div>
+          </div>
+          <div class="bilet-odcinek" aria-hidden="true"><div class="stempel" id="b-stempel"></div></div>
+        </div>
+        <ul class="po-zapisie">
+          <li data-t="przypomnienie"></li>
+          <li>Zmiana albo odwołanie zapisu: zadzwoń do <span data-t="kontakt_dop"></span>, <a data-tel></a>.</li>
+        </ul>
+        <div class="akcje">
+          <button type="button" id="kalendarz" class="przycisk pelny">Dodaj do kalendarza</button>
+          <button type="button" id="kolejny" class="link">Zapisz kolejną osobę</button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <footer class="stopka">Zapisy prowadzi <span data-t="kontakt"></span>, tel.&nbsp;<a data-tel></a>. Imię i nazwisko, numer służbowy i telefon służą tylko do organizacji wizyt i zostaną usunięte po akcji.</footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var API = 'https://hoyuriqjrwqkberelpuz.supabase.co/functions/v1/zapis';
+  var KLUCZ_BILETU = 'zp_biuro_bilet';
+  var DNI_TYG = ['niedziela', 'poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota'];
+  var MIESIACE = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+  var stan = { kod: '', dni: [], limit: 10, maxOsob: 8, dzien: '', godzina: '', osoby: 1, wysylanie: false, odcisk: '' };
+  var T = null;
+  var zegar = null;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function odmiana(n, jeden, kilka, wiele) { if (n === 1) return jeden; var j = n % 10, s = n % 100; return j >= 2 && j <= 4 && (s < 12 || s > 14) ? kilka : wiele; }
+  function data(d) { var p = d.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function duza(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function dzienTyg(d) { return DNI_TYG[data(d).getDay()]; }
+  function krotka(d) { var p = d.split('-'); return p[2] + '.' + p[1]; }
+  function pelna(d) { var x = data(d); return duza(dzienTyg(d)) + ', ' + x.getDate() + ' ' + MIESIACE[x.getMonth()]; }
+  function godz(g) { return String(g).replace(/^0/, ''); }
+  function zostalo(n) { return n === 1 ? 'zostało 1 miejsce' : (odmiana(n, '', 'zostały ', 'zostało ') + n + ' ' + odmiana(n, 'miejsce', 'miejsca', 'miejsc')); }
+  function czyscNr(v) { return String(v || '').toUpperCase().replace(/\s+/g, ''); }
+  function czysc(v) { return String(v || '').replace(/\s+/g, ' ').trim(); }
+
+  function pokaz(ekran) { ['ladowanie', 'bramka', 'aplikacja'].forEach(function (id) { $(id).hidden = id !== ekran; }); }
+
+  function api(cialo) {
+    return fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.assign({ kod: stan.kod }, cialo))
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) { return { status: r.status, dane: d || {} }; });
+    }, function () { return { status: 0, dane: {} }; });
+  }
+
+  /* ---------- Bramka ---------- */
+  function kodZLinku() { var m = /(?:^#|&)k=([^&]+)/.exec(location.hash); try { return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return ''; } }
+
+  function pokazBramke(komunikat, kod) {
+    pokaz('bramka');
+    $('kod').value = kod || '';
+    $('bramka-blad').textContent = komunikat || '';
+    $('kod').focus();
+  }
+
+  function sprobujKod(kod, zLinku) {
+    stan.kod = czysc(kod).toLowerCase();
+    return api({ akcja: 'tresc' }).then(function (r0) {
+      if (r0.status !== 200) return r0;
+      wstawTresc(r0.dane);
+      return api({ akcja: 'terminy' });
+    }).then(function (r) {
+      if (r.status === 200) {
+        if (!zLinku) { try { history.replaceState(null, '', '#k=' + encodeURIComponent(stan.kod)); } catch (e) {} }
+        wczytajTerminy(r.dane);
+        otworz();
+        return;
+      }
+      if (r.status === 401) {
+        pokazBramke(zLinku ? 'Ten link nie działa. Otwórz aktualny link z ogłoszenia albo wpisz kod.' : 'Ten kod nie pasuje. Sprawdź go i spróbuj jeszcze raz.');
+        return;
+      }
+      pokazBramke('Nie udało się połączyć z serwerem. Sprawdź internet i kliknij „Dalej”.', stan.kod);
+    });
+  }
+
+  $('bramka-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var kod = $('kod').value;
+    if (!czysc(kod)) { $('bramka-blad').textContent = 'Wpisz kod dostępu.'; return; }
+    $('bramka-dalej').disabled = true;
+    sprobujKod(kod, false).then(function () { $('bramka-dalej').disabled = false; });
+  });
+
+  /* ---------- Terminy ---------- */
+  function wolneDnia(d) { return d.godziny.reduce(function (s, g) { return s + (g.zamkniety ? 0 : g.wolne); }, 0); }
+  function dzienWybrany() { return stan.dni.filter(function (d) { return d.dzien === stan.dzien; })[0]; }
+  function godzinaWybrana() { var d = dzienWybrany(); return d ? d.godziny.filter(function (g) { return g.od === stan.godzina; })[0] : null; }
+
+  function wczytajTerminy(d) {
+    var odcisk = JSON.stringify(d.dni || []);
+    stan.dni = d.dni || []; stan.limit = d.limit || 10; stan.maxOsob = d.max_osob || 8;
+    var wybrany = dzienWybrany();
+    if (!wybrany || wolneDnia(wybrany) < 1) {
+      var pierwszy = stan.dni.filter(function (x) { return wolneDnia(x) > 0; })[0];
+      stan.dzien = pierwszy ? pierwszy.dzien : '';
+      stan.godzina = '';
+    }
+    var g = godzinaWybrana();
+    if (stan.godzina && (!g || g.zamkniety || g.wolne < 1)) stan.godzina = '';
+    if (stan.osoby > stan.maxOsob) stan.osoby = stan.maxOsob;
+    $('brak-miejsc').hidden = stan.dni.some(function (x) { return wolneDnia(x) > 0; });
+    if (odcisk !== stan.odcisk || !$('dni').firstChild) { stan.odcisk = odcisk; rysujDni(); rysujGodziny(); }
+    rysujLicznik();
+  }
+
+  function rysujDni() {
+    $('dni').innerHTML = stan.dni.map(function (d) {
+      var w = wolneDnia(d), brak = w < 1;
+      return '<label class="opcja dzien"><input type="radio" name="dzien" value="' + esc(d.dzien) + '"' +
+        (d.dzien === stan.dzien ? ' checked' : '') + (brak ? ' disabled' : '') + '>' +
+        '<span class="tresc"><span class="tydz">' + esc(duza(dzienTyg(d.dzien))) + '</span>' +
+        '<span class="data">' + esc(krotka(d.dzien)) + '</span>' +
+        '<span class="wolne">' + (brak ? 'brak miejsc' : w + ' ' + odmiana(w, 'wolne miejsce', 'wolne miejsca', 'wolnych miejsc')) + '</span></span></label>';
+    }).join('');
+  }
+
+  function rysujGodziny() {
+    var d = dzienWybrany();
+    if (!d) { $('godziny').innerHTML = '<p class="pusto">Najpierw wybierz dzień.</p>'; return; }
+    $('godziny').innerHTML = d.godziny.map(function (g) {
+      var zajete = Math.max(0, stan.limit - g.wolne), niedostepny = g.zamkniety || g.wolne < 1, okna = '';
+      for (var i = 0; i < stan.limit; i++) okna += '<i' + (i < zajete ? ' class="z"' : i === zajete ? ' class="ty"' : '') + '></i>';
+      var opis = g.zamkniety ? 'termin minął' : g.wolne < 1 ? 'brak miejsc' : zostalo(g.wolne);
+      return '<label class="opcja kurs"><input type="radio" name="godzina" value="' + esc(g.od) + '"' +
+        (g.od === stan.godzina ? ' checked' : '') + (niedostepny ? ' disabled' : '') + '>' +
+        '<span class="tresc"><span class="czas">' + esc(godz(g.od)) + '<small>do ' + esc(godz(g.do)) + '</small></span>' +
+        '<span class="stan">' + opis + '</span><span class="okna" aria-hidden="true">' + okna + '</span></span></label>';
+    }).join('');
+  }
+
+  function rysujLicznik() {
+    $('osoby').textContent = stan.osoby;
+    $('osoby-opis').textContent = odmiana(stan.osoby, 'osoba', 'osoby', 'osób') + (stan.osoby >= stan.maxOsob ? ' (najwięcej ' + stan.maxOsob + ')' : '');
+    $('mniej').disabled = stan.osoby <= 1;
+    $('wiecej').disabled = stan.osoby >= stan.maxOsob;
+  }
+
+  function odswiez() {
+    return api({ akcja: 'terminy' }).then(function (r) { if (r.status === 200) wczytajTerminy(r.dane); return r.status; });
+  }
+
+  $('dni').addEventListener('change', function (e) {
+    if (e.target.name !== 'dzien') return;
+    stan.dzien = e.target.value; stan.godzina = '';
+    $('blad-dni').textContent = '';
+    rysujGodziny();
+  });
+  $('godziny').addEventListener('change', function (e) {
+    if (e.target.name !== 'godzina') return;
+    stan.godzina = e.target.value;
+    $('blad-godziny').textContent = '';
+  });
+  $('mniej').addEventListener('click', function () { if (stan.osoby > 1) { stan.osoby--; rysujLicznik(); } });
+  $('wiecej').addEventListener('click', function () { if (stan.osoby < stan.maxOsob) { stan.osoby++; rysujLicznik(); } });
+  ['imie', 'nr', 'telefon'].forEach(function (id) {
+    $(id).addEventListener('input', function () { $(id).removeAttribute('aria-invalid'); $('blad-' + id).textContent = ''; });
+  });
+
+  /* ---------- Zapis ---------- */
+  function bladPola(pole, tekst) {
+    $('blad-' + pole).textContent = tekst;
+    if ($(pole) && $(pole).tagName === 'INPUT') $(pole).setAttribute('aria-invalid', 'true');
+  }
+  function skupNa(pole) {
+    if (pole === 'dni' || pole === 'godziny') {
+      var r = $(pole).querySelector('input:not(:disabled)');
+      $(pole).scrollIntoView({ block: 'center' });
+      if (r) r.focus({ preventScroll: true });
+    } else { $(pole).focus(); }
+  }
+  function czyscBledy() {
+    ['dni', 'godziny', 'imie', 'nr', 'telefon'].forEach(function (p) { $('blad-' + p).textContent = ''; if ($(p).tagName === 'INPUT') $(p).removeAttribute('aria-invalid'); });
+    $('blad-ogolny').textContent = '';
+  }
+  function kontakt() { return 'zadzwoń do ' + T.kontakt_dop + ': ' + T.telefon.replace(/ /g, '\u00a0'); }
+
+  $('formularz').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (stan.wysylanie) return;
+    czyscBledy();
+    var imie = czysc($('imie').value), nr = czyscNr($('nr').value), tel = czysc($('telefon').value), bledy = [];
+    if (!stan.dzien) bledy.push(['dni', 'Wybierz dzień.']);
+    if (!stan.godzina) bledy.push(['godziny', 'Wybierz godzinę.']);
+    if (imie.length < 3) bledy.push(['imie', 'Wpisz imię i nazwisko.']);
+    if (!nr) bledy.push(['nr', 'Wpisz numer służbowy.']);
+    else if (!/^[A-Z0-9\/.-]{1,30}$/.test(nr)) bledy.push(['nr', 'Numer służbowy może mieć tylko cyfry i litery.']);
+    if (tel && !/^[+0-9 ()-]{6,30}$/.test(tel)) bledy.push(['telefon', 'Sprawdź numer telefonu.']);
+    if (bledy.length) { bledy.forEach(function (b) { bladPola(b[0], b[1]); }); skupNa(bledy[0][0]); return; }
+
+    var g = godzinaWybrana();
+    var bilet = { dzien: stan.dzien, od: stan.godzina, do: g ? g.do : '', imie: imie, osoby: stan.osoby };
+    stan.wysylanie = true; $('zapisz').disabled = true; $('zapisz').textContent = 'Zapisuję…';
+    api({ akcja: 'zapisz', dzien: stan.dzien, godzina: stan.godzina, imie_nazwisko: imie, nr_sluzbowy: nr, telefon: tel, osoby: stan.osoby }).then(function (r) {
+      stan.wysylanie = false; $('zapisz').disabled = false; $('zapisz').textContent = 'Zapisz się';
+      var blad = r.dane.error;
+      if (r.status === 201) {
+        zapamietajBilet(bilet);
+        $('formularz').reset(); stan.godzina = ''; stan.osoby = 1; stan.odcisk = '';
+        pokazBilet(bilet, true);
+        odswiez();
+        return;
+      }
+      if (r.status === 401) { pokazBramke('Ten link przestał działać. Otwórz aktualny link z ogłoszenia albo wpisz kod.'); return; }
+      if (r.status === 409 && blad === 'duplikat') { $('blad-ogolny').textContent = 'Ten numer służbowy jest już zapisany. Jeśli chcesz zmienić termin albo liczbę osób, ' + kontakt() + '.'; bladPola('nr', 'Ten numer ma już zapis.'); return; }
+      if (r.status === 409 && (blad === 'pelny' || blad === 'zamkniety')) {
+        var kiedy = godz(bilet.od);
+        stan.godzina = ''; stan.odcisk = '';
+        odswiez().then(function () {
+          $('blad-godziny').textContent = blad === 'pelny' ? 'Ktoś właśnie zajął ostatnie miejsce o ' + kiedy + '. Wybierz inną godzinę.' : 'Termin o ' + kiedy + ' już się zaczął. Wybierz inną godzinę.';
+          skupNa('godziny');
+        });
+        return;
+      }
+      if (r.status === 429) { $('blad-ogolny').textContent = 'Teraz zapisuje się bardzo dużo osób naraz. Spróbuj ponownie za kilka minut.'; return; }
+      if (r.status === 400 && blad === 'dane') {
+        var mapa = { termin: ['godziny', 'Wybierz godzinę jeszcze raz.'], imie_nazwisko: ['imie', 'Sprawdź imię i nazwisko.'], nr_sluzbowy: ['nr', 'Sprawdź numer służbowy.'], telefon: ['telefon', 'Sprawdź numer telefonu.'] };
+        var pola = (r.dane.pola || []).filter(function (p) { return mapa[p]; });
+        if (pola.length) { pola.forEach(function (p) { bladPola(mapa[p][0], mapa[p][1]); }); skupNa(mapa[pola[0]][0]); return; }
+      }
+      if (r.status === 0) { $('blad-ogolny').textContent = 'Brak połączenia z serwerem. Sprawdź internet i kliknij „Zapisz się” jeszcze raz.'; return; }
+      $('blad-ogolny').textContent = 'Nie udało się zapisać. Spróbuj jeszcze raz za chwilę albo ' + kontakt() + '.';
+    });
+  });
+
+  /* ---------- Bilet ---------- */
+  function zapamietajBilet(b) { try { localStorage.setItem(KLUCZ_BILETU, JSON.stringify(b)); } catch (e) {} }
+  function wczytajBilet() {
+    try { var b = JSON.parse(localStorage.getItem(KLUCZ_BILETU) || 'null'); return b && b.dzien && b.od ? b : null; } catch (e) { return null; }
+  }
+
+  function pokazBilet(b, swiezy) {
+    $('sekcja-zapis').hidden = true; $('sekcja-bilet').hidden = false;
+    $('bilet-tytul').textContent = swiezy ? 'Gotowe, zapis przyjęty' : 'Masz już zapis';
+    $('b-kiedy').textContent = pelna(b.dzien);
+    $('b-godz').textContent = godz(b.od) + (b.do ? '–' + godz(b.do) : '');
+    $('b-kto').textContent = b.imie + ', ' + b.osoby + ' ' + odmiana(b.osoby, 'osoba', 'osoby', 'osób');
+    $('b-stempel').innerHTML = esc(T.stempel) + '<br>' + esc(krotka(b.dzien)) + '<br>' + esc(b.od);
+    var el = $('bilet');
+    el.classList.remove('swiezy');
+    if (swiezy) {
+      void el.offsetWidth; el.classList.add('swiezy');
+      $('sekcja-bilet').scrollIntoView({ block: 'start' });
+      $('bilet-tytul').focus({ preventScroll: true });
+    }
+  }
+
+  function pokazFormularz() {
+    $('sekcja-bilet').hidden = true; $('sekcja-zapis').hidden = false;
+  }
+
+  $('kolejny').addEventListener('click', function () {
+    try { localStorage.removeItem(KLUCZ_BILETU); } catch (e) {}
+    czyscBledy(); pokazFormularz(); stan.odcisk = ''; odswiez();
+    $('sekcja-zapis').scrollIntoView({ block: 'start' });
+    $('tytul-zapis').focus({ preventScroll: true });
+  });
+
+  function czasUTC(dzien, g) {
+    var p = dzien.split('-'), h = g.split(':');
+    // czas zimowy w Polsce: UTC+1
+    return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], +h[0] - 1, +h[1])).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  }
+  $('kalendarz').addEventListener('click', function () {
+    var b = wczytajBilet(); if (!b) return;
+    var koniec = b.do || (function () { var h = b.od.split(':'), m = +h[0] * 60 + +h[1] + 45; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); })();
+    var linie = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Zapisy//PL', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
+      'UID:zapis-' + b.dzien + '-' + b.od.replace(':', '') + '-' + Date.now() + '@zapisy',
+      'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''),
+      'DTSTART:' + czasUTC(b.dzien, b.od), 'DTEND:' + czasUTC(b.dzien, koniec),
+      'SUMMARY:' + ics(T.co),
+      'LOCATION:' + ics(T.kalendarz_miejsce),
+      'DESCRIPTION:' + ics(T.kalendarz_opis + ' Zmiana albo odwołanie: ' + T.kontakt + ', ' + T.telefon + '.'),
+      'BEGIN:VALARM', 'TRIGGER:-PT60M', 'ACTION:DISPLAY', 'DESCRIPTION:' + ics(T.co), 'END:VALARM',
+      'END:VEVENT', 'END:VCALENDAR'
+    ];
+    var url = URL.createObjectURL(new Blob([linie.join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' }));
+    var a = document.createElement('a'); a.href = url; a.download = T.plik_kalendarza + '-' + b.dzien + '.ics';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  });
+
+  /* ---------- Treść (przychodzi z serwera dopiero po sprawdzeniu kodu) ---------- */
+  function ics(t) { return String(t).replace(/\\/g, '\\\\').replace(/[,;]/g, '\\$&').replace(/\r?\n/g, '\\n'); }
+  function wstawTresc(d) {
+    T = d.tresc || {};
+    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = T[el.getAttribute('data-t')] || ''; });
+    document.querySelectorAll('a[data-tel]').forEach(function (a) { a.href = 'tel:' + T.telefon_link; a.textContent = T.telefon; });
+    var img = $('kartka');
+    img.alt = T.alt_obrazu || '';
+    if (d.obraz && img.getAttribute('src') !== d.obraz) img.src = d.obraz;
+  }
+
+  /* ---------- Start ---------- */
+  function otworz() {
+    document.title = T.tytul_strony;
+    pokaz('aplikacja');
+    var b = wczytajBilet();
+    if (b) pokazBilet(b, false); else pokazFormularz();
+    if (!zegar) zegar = setInterval(function () { if (!document.hidden && !stan.wysylanie && !$('sekcja-zapis').hidden) odswiez(); }, 60000);
+  }
+
+  var kod = kodZLinku();
+  if (kod) sprobujKod(kod, true); else pokazBramke('');
+  window.addEventListener('hashchange', function () {
+    var k = kodZLinku();
+    if (k && czysc(k).toLowerCase() !== stan.kod) sprobujKod(k, true);
+  });
+})();
+</script>
+</body>
+</html>
